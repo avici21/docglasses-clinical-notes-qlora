@@ -1,0 +1,70 @@
+# Single source of truth for model, dataset, QLoRA, training, evaluation, and export.
+# All code in src/ and notebooks/clinical_notes_qlora.ipynb reads from this file.
+
+seed: 42
+
+hardware:
+  target: "Google Colab T4 (15 GB VRAM)"
+  local: "No NVIDIA GPU (authoring in VS Code on Windows)"
+
+model:
+  base_model: "unsloth/Qwen2.5-3B-Instruct"
+  max_seq_length: 2048
+  load_in_4bit: true
+  # TODO: replace YOUR_HF_USERNAME with your Hugging Face handle before pushing
+  hf_adapter_repo: "workwork12345/qwen2.5-3b-clinical-notes-qlora"
+
+dataset:
+  name: "har1/MTS_Dialogue-Clinical_Note"
+  val_size: 0.1      # 10% of non-test examples (~120 rows)
+  test_count: 100    # held-out test set (requirement: >= 50 examples)
+
+lora:
+  r: 16
+  lora_alpha: 16
+  lora_dropout: 0
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+    - "gate_proj"
+    - "up_proj"
+    - "down_proj"
+  use_gradient_checkpointing: "unsloth"
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 4  # effective batch size = 8
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.05
+  lr_scheduler_type: "cosine"
+  weight_decay: 0.01
+  logging_steps: 10
+  output_dir: "outputs"
+
+generation:
+  # Keep deterministic and identical for base, fine-tuned, and llama.cpp evaluation
+  do_sample: false
+  temperature: 0.0
+  max_new_tokens: 512
+
+export:
+  gguf_dir: "merged_gguf"
+  quantization_method: "q4_k_m"
+  serving_backend: "llama.cpp"
+  server_port: 8080
+
+paths:
+  data_dir: "data"
+  train_file: "data/train.jsonl"
+  val_file: "data/val.jsonl"
+  test_file: "data/test.jsonl"
+  data_stats_file: "data/data_stats.json"
+  results_dir: "results"
+  base_predictions: "results/base_predictions.jsonl"
+  finetuned_predictions: "results/finetuned_predictions.jsonl"
+  training_stats_file: "results/training_stats.json"
+  metrics_file: "results/metrics.json"
+  serving_example: "results/serving_example.json"

@@ -1,0 +1,11 @@
+# Core utilities & evaluation (CPU-safe; also usable locally)
+datasets>=3.0.0
+pyyaml>=6.0
+rouge-score>=0.1.2
+pandas>=2.0.0
+numpy>=1.26.0
+huggingface_hub>=0.25.0
+
+# GPU / training / export packages are installed inside the Colab T4 notebook:
+# unsloth, trl, peft, accelerate, bitsandbytes, xformers
+# (Kept separate because local machine has no NVIDIA GPU.)

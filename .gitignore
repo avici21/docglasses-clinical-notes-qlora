@@ -1,0 +1,39 @@
+# Secrets & environment
+.env
+.env.*
+*.token
+hf_token.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+.colab/
+
+# Model weights, adapters, checkpoints, GGUF exports (host on Hugging Face Hub, not Git)
+outputs/
+checkpoints/
+models/
+merged_model/
+merged_gguf/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+unsloth_compiled_cache/
+
+# Data files (re-generated deterministically by src/data_prep.py)
+data/*
+!data/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
