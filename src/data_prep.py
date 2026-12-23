@@ -39,12 +39,13 @@ DOSAGE_PATTERN = re.compile(
     re.IGNORECASE,
 )
 MED_WORDS = (
-    "prescrib", "prescription", "rx ", "medication", "antibiotic",
+    "prescrib", "prescription", "rx ", "medication", "medicine", "antibiotic",
     "inhaler", "ointment", "cream", "refill", "started on",
     "start taking", "continue taking", "twice daily", "once daily",
     "as needed", "prn", "bid", "tid", "qid",
     "ibuprofen", "acetaminophen", "tylenol", "advil", "aspirin",
     "naproxen", "insulin", "albuterol", "prednisone",
+    "morphine", "opioid", "lasix", "steroid", "nsaid", "analgesic", "diuretic",
 )
 # Common drug class endings (avoids vague endings like "-ine" that match "urine"/"routine")
 DRUG_SUFFIX_PATTERN = re.compile(
@@ -59,7 +60,8 @@ NEGATION_STARTS = (
 
 def clean_text(text):
     text = re.sub(r"\s+", " ", text).strip()
-    if text.lower() in EMPTY_VALUES:
+    # Strip trailing punctuation so values like "N/A," or "None." match EMPTY_VALUES
+    if text.lower().strip(" ,.;:-") in EMPTY_VALUES:
         return MISSING_VALUE
     return text
 
@@ -71,24 +73,24 @@ def extract_medications(*sections):
     for block in sections:
         if not block or block == MISSING_VALUE:
             continue
-        # Split into sentences so "No fever." doesn't skip the next medication sentence
-        for sentence in re.split(r"(?<=[.!?])\s+|\n+|;\s*", block):
-            sentence = sentence.strip()
-            low = sentence.lower()
-            if not sentence or low in EMPTY_VALUES:
+        # Split into short phrases (MTS-Dialog often uses comma-separated lists)
+        for phrase in re.split(r"(?<=[.!?])\s+|\n+|;\s*|,\s*", block):
+            phrase = phrase.strip().strip(".,;")
+            low = phrase.lower()
+            if not phrase or low in EMPTY_VALUES:
                 continue
             if low.startswith(NEGATION_STARTS):
                 continue
 
-            has_dosage = DOSAGE_PATTERN.search(sentence) is not None
+            has_dosage = DOSAGE_PATTERN.search(phrase) is not None
             has_keyword = any(w in low for w in MED_WORDS)
-            has_drug_suffix = DRUG_SUFFIX_PATTERN.search(sentence) is not None
+            has_drug_suffix = DRUG_SUFFIX_PATTERN.search(phrase) is not None
 
             if (has_dosage or has_keyword or has_drug_suffix) and low not in seen:
                 seen.add(low)
-                found.append(sentence)
+                found.append(phrase)
 
-    return " ".join(found) if found else MISSING_VALUE
+    return ", ".join(found) if found else MISSING_VALUE
 
 
 def parse_section_text(section_text):
