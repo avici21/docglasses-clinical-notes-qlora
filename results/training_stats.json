@@ -1,0 +1,14 @@
+{
+  "base_model": "unsloth/Qwen2.5-3B-Instruct",
+  "gpu": "Tesla T4",
+  "lora_r": 16,
+  "lora_alpha": 16,
+  "learning_rate": 0.0002,
+  "num_train_epochs": 3,
+  "effective_batch_size": 8,
+  "train_loss": 0.5683,
+  "best_eval_loss": 0.6211,
+  "training_time_sec": 1149.0,
+  "peak_vram_allocated_gb": 10.67,
+  "peak_vram_reserved_gb": 10.98
+}

@@ -1,0 +1,23 @@
+{
+  "raw_rows": 1301,
+  "dropped_empty_dialogue": 0,
+  "dropped_unparsed_header": 3,
+  "dropped_all_missing": 190,
+  "duplicates_removed": 2,
+  "kept_records": 1106,
+  "non_missing_pct_by_field": {
+    "chief_complaint": 38.61,
+    "history": 74.5,
+    "medications": 15.28,
+    "assessment": 32.28,
+    "plan": 22.78
+  },
+  "dataset_name": "har1/MTS_Dialogue-Clinical_Note",
+  "seed": 42,
+  "split_counts": {
+    "train": 905,
+    "val": 101,
+    "test": 100
+  },
+  "medications_note": "har1/MTS_Dialogue-Clinical_Note has no native Medications header; values were pulled from History/Plan with simple keyword + dosage rules."
+}

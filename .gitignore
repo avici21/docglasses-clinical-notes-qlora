@@ -32,6 +32,7 @@ unsloth_compiled_cache/
 # Data files (re-generated deterministically by src/data_prep.py)
 data/*
 !data/.gitkeep
+!data/data_stats.json
 
 # OS / Editor
 .DS_Store

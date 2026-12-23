@@ -1,0 +1,42 @@
+{
+  "backend": "llama.cpp (llama-server, ngl=99)",
+  "gguf_file": "Qwen2.5-3B-Instruct.Q4_K_M.gguf",
+  "gguf_size_mib": 1840.5,
+  "test_id": "mts_0053",
+  "request": {
+    "model": "Qwen2.5-3B-Instruct.Q4_K_M.gguf",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a clinical documentation assistant. Turn the doctor-patient conversation into a JSON object with these 5 string fields: chief_complaint, history, medications, assessment, plan. If something is not in the conversation, write \"Not mentioned\". Do not invent facts, dosages, vitals, allergies, or diagnoses. Reply with raw JSON only (no markdown fences or extra text)."
+      },
+      {
+        "role": "user",
+        "content": "Conversation:\nDoctor: How have you been feeling? Is the Wellbutrin keeping your mood stabilized? \nPatient: I have been feeling good. The Wellbutrin is working well for me.  \nDoctor: It is important to not consume any alcohol or recreational drugs while taking Wellbutrin.  \nPatient: I don't drink or do drugs."
+      }
+    ],
+    "temperature": 0.0,
+    "max_tokens": 512
+  },
+  "response_content": "{\"chief_complaint\": \"Not mentioned\", \"history\": \"Not mentioned\", \"medications\": \"Wellbutrin is working well for the patient\", \"assessment\": \"Not mentioned\", \"plan\": \"Not mentioned\"}",
+  "usage": {
+    "completion_tokens": 47,
+    "prompt_tokens": 161,
+    "total_tokens": 208,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 161,
+    "prompt_ms": 265.769,
+    "prompt_per_token_ms": 1.6507391304347827,
+    "prompt_per_second": 605.7892380224932,
+    "predicted_n": 47,
+    "predicted_ms": 563.522,
+    "predicted_per_token_ms": 12.250478260869567,
+    "predicted_per_second": 81.62946610780057
+  },
+  "wall_clock_latency_sec": 0.834
+}

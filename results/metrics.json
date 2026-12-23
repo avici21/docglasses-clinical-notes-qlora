@@ -1,0 +1,57 @@
+{
+  "training": {
+    "base_model": "unsloth/Qwen2.5-3B-Instruct",
+    "gpu": "Tesla T4",
+    "lora_r": 16,
+    "lora_alpha": 16,
+    "learning_rate": 0.0002,
+    "num_train_epochs": 3,
+    "effective_batch_size": 8,
+    "train_loss": 0.5683,
+    "best_eval_loss": 0.6211,
+    "training_time_sec": 1149.0,
+    "peak_vram_allocated_gb": 10.67,
+    "peak_vram_reserved_gb": 10.98
+  },
+  "base": {
+    "n_examples": 100,
+    "valid_json_strict_rate": 0.36,
+    "valid_json_fence_stripped_rate": 0.36,
+    "raw_json_parse_rate": 0.57,
+    "has_all_5_keys_rate": 0.57,
+    "exact_5_keys_rate": 0.57,
+    "rouge_l_f1_all": 0.3709,
+    "rouge_l_f1_valid_only": 0.3527,
+    "per_field_rouge_l_f1": {
+      "chief_complaint": 0.1028,
+      "history": 0.1631,
+      "medications": 0.2405,
+      "assessment": 0.0411,
+      "plan": 0.1001
+    },
+    "avg_latency_sec": 2.064,
+    "failure_breakdown_fence_stripped": {
+      "invalid_json": 43,
+      "wrong_value_type_or_empty": 21
+    }
+  },
+  "finetuned": {
+    "n_examples": 100,
+    "valid_json_strict_rate": 1.0,
+    "valid_json_fence_stripped_rate": 1.0,
+    "raw_json_parse_rate": 1.0,
+    "has_all_5_keys_rate": 1.0,
+    "exact_5_keys_rate": 1.0,
+    "rouge_l_f1_all": 0.6206,
+    "rouge_l_f1_valid_only": 0.6206,
+    "per_field_rouge_l_f1": {
+      "chief_complaint": 0.7967,
+      "history": 0.4228,
+      "medications": 0.8804,
+      "assessment": 0.7391,
+      "plan": 0.7855
+    },
+    "avg_latency_sec": 1.699,
+    "failure_breakdown_fence_stripped": {}
+  }
+}
